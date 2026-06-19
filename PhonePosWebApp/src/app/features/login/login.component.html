@@ -1,0 +1,33 @@
+<div class="min-h-screen flex items-center justify-center bg-[#0b0f19]">
+  <div class="w-full max-w-md bg-[#111827] p-6 rounded-lg shadow-lg text-slate-100">
+    <h2 class="text-2xl font-semibold mb-2">Welcome Back</h2>
+    <p class="text-slate-400 mb-4">Sign in to continue to PhonePOS</p>
+
+    @if (errorMsg) {
+      <div class="mb-4 p-2 bg-red-900/50 border border-red-500 rounded text-red-300 text-sm">{{errorMsg}}</div>
+    }
+
+    <form (ngSubmit)="submit()" [formGroup]="form" class="space-y-4">
+      <div>
+        <label class="text-sm text-slate-300">Username</label>
+        <input formControlName="username" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100" placeholder="Username" />
+      </div>
+
+      <div>
+        <label class="text-sm text-slate-300">Password</label>
+        <div class="relative">
+          <input [type]="hide ? 'password' : 'text'" formControlName="password" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100" placeholder="Password" />
+          <button type="button" class="absolute right-2 top-2 text-slate-400" (click)="hide = !hide">{{hide ? 'Show' : 'Hide'}}</button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <label class="flex items-center gap-2 text-slate-300"><input type="checkbox" formControlName="remember" /> Remember me</label>
+      </div>
+
+      <button type="submit" class="w-full py-2 bg-blue-500 hover:bg-blue-600 rounded text-white font-semibold">Login</button>
+    </form>
+
+
+  </div>
+</div>

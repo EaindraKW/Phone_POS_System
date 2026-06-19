@@ -1,0 +1,123 @@
+<div class="min-h-screen bg-[#0b0f19] text-slate-100 p-6">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-semibold">Product Management</h1>
+    <button (click)="openAdd()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white font-semibold">+ Add Product</button>
+  </div>
+
+  @if (error && !showModal) {
+    <div class="mb-4 p-3 bg-red-900/50 border border-red-500 rounded text-red-300">{{error}}</div>
+  }
+
+  <div class="bg-[#111827] rounded p-4 mb-4">
+    <input [(ngModel)]="search" (ngModelChange)="filterProducts()" placeholder="Search products..." class="w-full p-2 bg-slate-800 rounded text-slate-100" />
+  </div>
+
+  @if (loading) {
+    <div class="text-center text-slate-400 py-10">Loading...</div>
+  } @else {
+    <div class="bg-[#111827] rounded overflow-auto">
+      <table class="w-full text-left table-auto">
+        <thead>
+          <tr class="text-slate-400 text-sm border-b border-slate-700">
+            <th class="p-3">Code</th>
+            <th class="p-3">Name</th>
+            <th class="p-3">Brand</th>
+            <th class="p-3">Model</th>
+            <th class="p-3">Color</th>
+            <th class="p-3">RAM</th>
+            <th class="p-3">Storage</th>
+            <th class="p-3">Purchase</th>
+            <th class="p-3">Sale Price</th>
+            <th class="p-3">Stock</th>
+            <th class="p-3">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filtered" class="border-b border-slate-800 hover:bg-slate-800/50">
+            <td class="p-3 text-slate-400">{{p.productCode}}</td>
+            <td class="p-3">{{p.productName}}</td>
+            <td class="p-3">{{p.brand}}</td>
+            <td class="p-3">{{p.model}}</td>
+            <td class="p-3">{{p.color || '\u2014'}}</td>
+            <td class="p-3">{{p.ram || '\u2014'}}</td>
+            <td class="p-3">{{p.storage || '\u2014'}}</td>
+            <td class="p-3">${{p.purchasePrice.toFixed(2)}}</td>
+            <td class="p-3">${{p.salePrice.toFixed(2)}}</td>
+            <td class="p-3" [class.text-red-400]="p.stockQuantity <= 5">{{p.stockQuantity}}</td>
+            <td class="p-3">
+              <button (click)="openEdit(p)" class="text-blue-400 hover:underline mr-2">Edit</button>
+              <button (click)="remove(p.id)" class="text-red-400 hover:underline">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (showModal) {
+    <div class="fixed inset-0 bg-black/60 flex items-center justify-center z-50" (click)="closeModal()">
+      <div class="bg-[#1e293b] p-6 rounded-lg w-full max-w-md max-h-[90vh] overflow-y-auto" (click)="$event.stopPropagation()">
+        <h2 class="text-xl font-semibold mb-4">{{editId ? 'Edit Product' : 'Add Product'}}</h2>
+
+        @if (error) {
+          <div class="mb-3 p-2 bg-red-900/50 border border-red-500 rounded text-red-300 text-sm">{{error}}</div>
+        }
+
+        <div class="space-y-3">
+          <div>
+            <label class="text-sm text-slate-300">Product Code *</label>
+            <input [(ngModel)]="form.productCode" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="e.g. PHN001" />
+          </div>
+          <div>
+            <label class="text-sm text-slate-300">Product Name *</label>
+            <input [(ngModel)]="form.productName" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="e.g. Galaxy S24" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-sm text-slate-300">Brand *</label>
+              <input [(ngModel)]="form.brand" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="Samsung" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Model *</label>
+              <input [(ngModel)]="form.model" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="SM-S921B" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-sm text-slate-300">Color</label>
+              <input [(ngModel)]="form.color" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="Black" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">RAM</label>
+              <input [(ngModel)]="form.ram" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="8GB" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Storage</label>
+              <input [(ngModel)]="form.storage" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" placeholder="256GB" />
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="text-sm text-slate-300">Purchase Price</label>
+              <input type="number" [(ngModel)]="form.purchasePrice" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Sale Price</label>
+              <input type="number" [(ngModel)]="form.salePrice" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Stock Qty</label>
+              <input type="number" [(ngModel)]="form.stockQuantity" class="w-full mt-1 p-2 bg-slate-800 rounded text-slate-100 border border-slate-600 focus:border-blue-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end gap-3 mt-6">
+          <button (click)="closeModal()" class="px-4 py-2 bg-slate-700 rounded text-slate-300" [disabled]="saving">Cancel</button>
+          <button (click)="save()" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 rounded text-white font-semibold" [disabled]="saving">
+            @if (saving) { Saving... } @else { {{editId ? 'Update' : 'Create'}} }
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,12 @@
+<table class="min-w-full bg-white">
+  <thead class="bg-gray-50">
+    <tr>
+      <th *ngFor="let c of columns" class="px-4 py-2 text-left text-sm font-medium text-gray-600">{{c}}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of rows" class="border-t">
+      <td *ngFor="let c of columns" class="px-4 py-2 text-sm text-gray-700">{{r[c]}}</td>
+    </tr>
+  </tbody>
+</table>

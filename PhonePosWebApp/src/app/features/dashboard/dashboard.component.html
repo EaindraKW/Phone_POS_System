@@ -1,0 +1,50 @@
+<div class="min-h-screen bg-[#0b0f19] text-slate-100 p-6">
+  @if (loading) {
+    <div class="text-center text-slate-400 py-10">Loading dashboard...</div>
+  } @else if (error) {
+    <div class="p-4 bg-red-900/50 border border-red-500 rounded text-red-300">{{error}}</div>
+  } @else if (dashboard) {
+    <h1 class="text-2xl font-semibold mb-6">Dashboard</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-[#111827] p-5 rounded-lg border border-slate-700">
+        <div class="text-sm text-slate-400 mb-1">Today's Sales</div>
+        <div class="text-2xl font-bold text-green-400">${{dashboard.todaySalesAmount.toFixed(2)}}</div>
+      </div>
+      <div class="bg-[#111827] p-5 rounded-lg border border-slate-700">
+        <div class="text-sm text-slate-400 mb-1">Monthly Sales</div>
+        <div class="text-2xl font-bold text-blue-400">${{dashboard.monthlySalesAmount.toFixed(2)}}</div>
+      </div>
+      <div class="bg-[#111827] p-5 rounded-lg border border-slate-700">
+        <div class="text-sm text-slate-400 mb-1">Total Products</div>
+        <div class="text-2xl font-bold text-purple-400">{{dashboard.totalProducts}}</div>
+      </div>
+      <div class="bg-[#111827] p-5 rounded-lg border border-slate-700">
+        <div class="text-sm text-slate-400 mb-1">Total Customers</div>
+        <div class="text-2xl font-bold text-yellow-400">{{dashboard.totalCustomers}}</div>
+      </div>
+    </div>
+
+    @if (dashboard.lowStockProducts.length > 0) {
+      <div class="bg-[#111827] p-5 rounded-lg border border-slate-700">
+        <h2 class="text-lg font-semibold mb-4 text-yellow-400">Low Stock Products</h2>
+        <table class="w-full text-left table-auto">
+          <thead>
+            <tr class="text-slate-400 text-sm border-b border-slate-700">
+              <th class="p-2">Code</th>
+              <th class="p-2">Product</th>
+              <th class="p-2">Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of dashboard.lowStockProducts" class="border-b border-slate-800">
+              <td class="p-2 text-slate-300">{{p.productCode}}</td>
+              <td class="p-2">{{p.productName}}</td>
+              <td class="p-2 text-red-400 font-semibold">{{p.stockQuantity}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+</div>
